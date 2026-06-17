@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const MEU_RM   = 'COLOQUE AQUI SEU RM'
+const MEU_RM   = '190585'
 const BASE_URL = 'https://prova.carvalho.cc';
 
 test('submissão completa da prova', async ({ browser }) => {
@@ -133,12 +133,12 @@ await page.getByText(
   'Testa um único trecho de lógica de forma isolada, sem dependências externas'
 ).click();
 
-await page.getByRole('button', { name: 'Próxima' }).click();
+await page.getByRole('button', { name: 'Enviar' }).click();
+ await expect(page.getByRole('heading', { name: 'Prova enviada!' })).toBeVisible();
 
 
   
 
   // Confirmar envio
   // Remover o comentário quando terminar de escrever o código
-  // await expect(page.getByRole('heading', { name: 'Prova enviada!' })).toBeVisible();
 });
